@@ -1,0 +1,11 @@
+Customer_ID,Annual_Income,Spending_Score,Cluster,Customer_Segment
+1,20,20,0,Budget Customers
+2,22,25,0,Budget Customers
+3,25,22,0,Budget Customers
+4,28,30,0,Budget Customers
+5,30,28,0,Budget Customers
+6,55,60,1,High-Value Customers
+7,58,65,1,High-Value Customers
+8,60,62,1,High-Value Customers
+9,65,70,1,High-Value Customers
+10,68,68,1,High-Value Customers
