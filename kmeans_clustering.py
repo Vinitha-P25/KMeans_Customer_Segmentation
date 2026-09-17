@@ -1,5 +1,6 @@
 import pandas as pd
 import matplotlib.pyplot as plt
+from sklearn.decomposition import PCA
 from sklearn.cluster import KMeans
 from sklearn.preprocessing import StandardScaler
 
@@ -139,3 +140,64 @@ df.to_csv(
 
 print("\n===== SUCCESS =====")
 print("Clustered customer data saved to data/customers_clustered.csv")
+
+# ==========================================
+# PCA - Dimensionality Reduction
+# ==========================================
+
+pca = PCA(n_components=2)
+
+X_pca = pca.fit_transform(X_scaled)
+
+print("Explained variance ratio:")
+print(pca.explained_variance_ratio_)
+
+print("Total explained variance:")
+print(pca.explained_variance_ratio_.sum())
+
+# ==========================================
+# PCA Visualization
+# ==========================================
+
+plt.figure(figsize=(8, 6))
+
+plt.scatter(
+    X_pca[:, 0],
+    X_pca[:, 1],
+    c=kmeans.labels_
+)
+
+plt.xlabel("Principal Component 1")
+plt.ylabel("Principal Component 2")
+plt.title("K-Means Clusters using PCA")
+
+plt.show()
+
+# ==========================================
+# OUTLIER DETECTION USING IQR
+# ==========================================
+
+for column in ["Annual_Income", "Spending_Score"]:
+
+    Q1 = df[column].quantile(0.25)
+    Q3 = df[column].quantile(0.75)
+
+    IQR = Q3 - Q1
+
+    lower_bound = Q1 - 1.5 * IQR
+    upper_bound = Q3 + 1.5 * IQR
+
+    outliers = df[
+        (df[column] < lower_bound) |
+        (df[column] > upper_bound)
+    ]
+
+    print(f"\n===== {column} OUTLIERS =====")
+    print("Q1:", Q1)
+    print("Q3:", Q3)
+    print("IQR:", IQR)
+    print("Lower Bound:", lower_bound)
+    print("Upper Bound:", upper_bound)
+
+    print("\nPotential Outliers:")
+    print(outliers)
