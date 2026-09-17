@@ -6,6 +6,8 @@ This project uses **K-Means Clustering**, an unsupervised machine learning algor
 
 The objective is to identify groups of customers with similar purchasing characteristics and derive useful business insights from the segments.
 
+The project also demonstrates **feature scaling, the Elbow Method, PCA dimensionality reduction, visualization, and IQR-based outlier detection**.
+
 ## Dataset
 
 The dataset contains the following columns:
@@ -34,6 +36,14 @@ The project follows these steps:
 7. Analyze each customer segment
 8. Visualize the customer segments
 9. Save the clustered dataset
+10. Apply PCA for principal component transformation and visualization
+11. Detect potential outliers using the IQR method
+
+## Feature Scaling
+
+`StandardScaler` is used to standardize the numerical features before applying K-Means.
+
+This helps prevent features with larger numerical ranges from having an excessive influence on the clustering process.
 
 ## Elbow Method
 
@@ -72,10 +82,50 @@ Possible business strategies:
 * Personalized offers
 * Exclusive promotions
 
+## PCA — Dimensionality Reduction
+
+Principal Component Analysis (PCA) was applied to the scaled customer features.
+
+```python
+pca = PCA(n_components=2)
+X_pca = pca.fit_transform(X_scaled)
+```
+
+PCA transforms the original features into principal components that represent the main directions of variation in the data.
+
+The project also visualizes the K-Means clusters using the PCA-transformed data.
+
+For this dataset, two original features are used and two principal components are created, so the PCA step demonstrates the transformation and visualization process rather than reducing the number of dimensions.
+
+## Outlier Detection Using IQR
+
+Potential outliers were detected using the **Interquartile Range (IQR)** method for:
+
+* `Annual_Income`
+* `Spending_Score`
+
+The IQR is calculated as:
+
+```text
+IQR = Q3 - Q1
+```
+
+The outlier boundaries are:
+
+```text
+Lower Bound = Q1 - 1.5 × IQR
+Upper Bound = Q3 + 1.5 × IQR
+```
+
+Values outside these boundaries are identified as potential outliers.
+
+For this dataset, no potential outliers were detected in either feature.
+
 ## Project Structure
 
 ```text
 KMeans_Customer_Segmentation/
+
 │
 ├── data/
 │   ├── customers.csv
@@ -116,11 +166,24 @@ The program generates:
 
 * Elbow Method visualization
 * Customer segmentation visualization
+* PCA visualization
 * Cluster summary
+* Outlier detection results
 * `customers_clustered.csv`
 
 ## Key Learning
 
 This project demonstrates how **unsupervised machine learning** can be used to discover patterns in customer data without predefined labels.
+
+The project covers:
+
+* K-Means Clustering
+* Feature Scaling
+* Elbow Method
+* Customer Segmentation
+* PCA
+* Data Visualization
+* IQR-based Outlier Detection
+* Business interpretation of clusters
 
 The segmentation can help businesses understand customer behavior and design targeted marketing strategies.
